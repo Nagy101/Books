@@ -14,11 +14,14 @@
 
 const path = require('node:path');
 const fs = require('node:fs');
+const os = require('node:os');
 const Database = require('better-sqlite3');
 const { hashPassword } = require('../middleware/security');
 
-// التأكد من وجود مجلد data في جذر المشروع
-const DATA_DIR = path.join(__dirname, '..', '..', 'data');
+// على منصة Vercel مجلد المشروع للقراءة فقط، لذا نحفظ SQLite في /tmp تلقائياً، ومحلياً في data/
+const DATA_DIR = process.env.VERCEL
+  ? path.join(os.tmpdir(), 'paper-and-co-data')
+  : path.join(__dirname, '..', '..', 'data');
 fs.mkdirSync(DATA_DIR, { recursive: true });
 
 // فتح الاتصال بقاعدة بيانات SQLite
