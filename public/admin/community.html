@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coupons &amp; Community — Paper &amp; Co. Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">p.</span>
+      <span>PAPER &amp; CO.<small>ADMIN WORKSPACE</small></span>
+    </a>
+    <nav>
+      <a href="/admin/index.html">Overview</a>
+      <a href="/admin/books.html">Books</a>
+      <a href="/admin/orders.html">Orders</a>
+      <a class="admin-nav-active" href="/admin/community.html">Coupons &amp; Community</a>
+    </nav>
+    <div class="admin-header-right">
+      <a class="button button-outline button-sm" href="/">View Store ↗</a>
+      <button id="logoutButton" class="logout-button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-page-heading">
+      <div>
+        <div class="eyebrow"><span></span> Growth &amp; Moderation</div>
+        <h1>Coupons &amp; <em>community.</em></h1>
+        <p>Manage promotional discounts, moderate reader reviews, export newsletter subscribers, and reply to inquiries.</p>
+      </div>
+    </div>
+
+    <!-- Promo Codes Section -->
+    <section class="admin-grid-2">
+      <div class="admin-card">
+        <h3>Active Promo Codes</h3>
+        <div class="admin-table-wrap" style="border:0">
+          <table class="admin-table" style="min-width:480px">
+            <thead>
+              <tr><th>Code</th><th>Offer</th><th>Uses</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody id="couponRows">
+              <tr><td colspan="5">Loading coupons…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3>Create Promo Code</h3>
+        <form id="couponForm" class="form-stack">
+          <div class="form-row">
+            <label class="form-field">Code<input name="code" required placeholder="SUMMER20" style="text-transform:uppercase"></label>
+            <label class="form-field">
+              Discount Type
+              <select name="type">
+                <option value="percent">Percentage (%)</option>
+                <option value="fixed">Fixed Amount (EGP)</option>
+                <option value="shipping">Free Shipping</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label class="form-field">Value (% or EGP)<input name="value" type="number" min="0" value="10"></label>
+            <label class="form-field">Min Order (EGP)<input name="min_order" type="number" min="0" value="0"></label>
+          </div>
+          <label class="form-field">Description<input name="description" placeholder="e.g. 20% off summer reading list"></label>
+          <p class="form-message" id="couponMsg"></p>
+          <button class="button button-dark" type="submit">Add promo code</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact Messages & Newsletter Subscribers -->
+    <section class="admin-grid-2">
+      <div class="admin-card">
+        <h3>Customer Messages</h3>
+        <div id="messagesList"><p class="loading">Loading messages…</p></div>
+      </div>
+
+      <div class="admin-card">
+        <h3>
+          Newsletter Subscribers
+          <button class="inline-btn" id="exportSubscribersBtn" type="button">Export CSV</button>
+        </h3>
+        <div id="subscribersList"><p class="loading">Loading subscribers…</p></div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews Moderation -->
+    <section class="admin-card">
+      <h3>Reader Reviews Moderation</h3>
+      <div class="admin-table-wrap" style="border:0">
+        <table class="admin-table">
+          <thead>
+            <tr><th>Book</th><th>Reader</th><th>Rating</th><th>Review</th><th>Date</th><th>Action</th></tr>
+          </thead>
+          <tbody id="reviewRows">
+            <tr><td colspan="6">Loading reviews…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/admin-community.js"></script>
+</body>
+</html>

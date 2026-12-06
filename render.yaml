@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: paper-and-co-bookshop
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: ADMIN_USER
+        value: admin
+      - key: ADMIN_PASSWORD
+        value: change-this-password
+      - key: SESSION_SECRET
+        generateValue: true

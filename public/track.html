@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track Your Order — Paper &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <div class="announcement">
+    Free delivery across Egypt on orders over EGP 750 <span>✳</span> Use code <strong>WELCOME10</strong> for 10% off
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">p.</span>
+      <span>PAPER &amp; CO.<small>A LITTLE BOOKSHOP</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+      <a href="/books.html">Books</a>
+      <a class="nav-offers" href="/books.html?onSale=1">Offers</a>
+      <a class="active" href="/track.html">Track Order</a>
+      <a href="/contact.html">Our Story</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-button" href="/account.html#wishlist" aria-label="Wishlist">
+        ♡<span class="badge-dot wishlist-count" data-count="0"></span>
+      </a>
+      <a class="account-pill" href="/account.html">
+        <span>○</span><span class="acc-label">Account</span>
+      </a>
+      <a class="cart-button" href="/checkout.html" data-open-bag>
+        Bag <b class="cart-count">0</b>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="track-page">
+    <div class="track-shell">
+      <div class="breadcrumb no-print">
+        <a href="/">Home</a><span>/</span> Track Order
+      </div>
+
+      <div class="page-title-block no-print" style="margin-bottom:26px">
+        <div class="eyebrow"><span></span> Live Delivery Updates</div>
+        <h1>Track your <em>parcel.</em></h1>
+        <p>Enter your order number (for example <strong>PC-1002</strong>) and the email address used at checkout.</p>
+      </div>
+
+      <section class="track-form-card no-print">
+        <form id="trackForm" class="form-stack">
+          <div class="form-row">
+            <label class="form-field">
+              Order number
+              <input name="orderNumber" required placeholder="PC-1002">
+            </label>
+            <label class="form-field">
+              Email address
+              <input name="email" type="email" required placeholder="reader@paperco.eg">
+            </label>
+          </div>
+          <p class="form-message" id="trackMessage"></p>
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+            <small style="color:var(--muted)">Demo lookup: <strong>PC-1002</strong> / <strong>reader@paperco.eg</strong></small>
+            <button class="button button-dark" type="submit">Track order <span>→</span></button>
+          </div>
+        </form>
+      </section>
+
+      <section id="trackResult" hidden></section>
+    </div>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="footer-bottom" style="padding-top:0">
+      <a class="brand" href="/"><span class="brand-mark">p.</span><span>PAPER &amp; CO.<small>A LITTLE BOOKSHOP</small></span></a>
+      <span>© 2026 Paper &amp; Co. · <a href="/books.html">Books</a> · <a href="/contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/track.js"></script>
+</body>
+</html>

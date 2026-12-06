@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Details — Paper &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <div class="announcement">
+    Free delivery across Egypt on orders over EGP 750 <span>✳</span> Use code <strong>WELCOME10</strong> for 10% off
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">p.</span>
+      <span>PAPER &amp; CO.<small>A LITTLE BOOKSHOP</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+      <a class="active" href="/books.html">Books</a>
+      <a class="nav-offers" href="/books.html?onSale=1">Offers</a>
+      <a href="/track.html">Track Order</a>
+      <a href="/contact.html">Our Story</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-button" href="/books.html#bookSearch" aria-label="Search books">⌕</a>
+      <a class="icon-button" href="/account.html#wishlist" aria-label="Wishlist">
+        ♡<span class="badge-dot wishlist-count" data-count="0"></span>
+      </a>
+      <a class="account-pill" href="/account.html">
+        <span>○</span><span class="acc-label">Account</span>
+      </a>
+      <a class="cart-button" href="/checkout.html" data-open-bag>
+        Bag <b class="cart-count">0</b>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="detail-page">
+    <div class="breadcrumb">
+      <a href="/">Home</a><span>/</span>
+      <a href="/books.html">Books</a><span>/</span>
+      <span id="crumbTitle">Details</span>
+    </div>
+
+    <div id="bookDetails" class="detail-layout">
+      <p class="loading">Opening the book…</p>
+    </div>
+
+    <section class="book-collection-bar" id="bookCollectionBar" hidden></section>
+
+    <section class="reviews-section" id="reviewsSection" hidden>
+      <div>
+        <div class="eyebrow"><span></span> Reader Reviews</div>
+        <h2 style="font:500 32px/1.2 var(--serif);margin:10px 0 18px">What readers are <em>saying.</em></h2>
+        <div class="reviews-summary" id="reviewsSummary"></div>
+        <div class="review-list" id="reviewList"></div>
+      </div>
+
+      <aside class="review-form-card">
+        <div class="eyebrow"><span></span> Share your thoughts</div>
+        <h3 style="margin-top:8px">Write a review</h3>
+        <p style="font-size:13px;color:var(--muted);margin:0 0 16px">Read this book? Help fellow readers decide on their next story.</p>
+        <form id="reviewForm" class="form-stack">
+          <div class="form-field">
+            <span>Your rating</span>
+            <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Rating">
+              <button type="button" data-star="1" class="active">★</button>
+              <button type="button" data-star="2" class="active">★</button>
+              <button type="button" data-star="3" class="active">★</button>
+              <button type="button" data-star="4" class="active">★</button>
+              <button type="button" data-star="5" class="active">★</button>
+            </div>
+            <input type="hidden" name="rating" value="5">
+          </div>
+          <label class="form-field">
+            Your name
+            <input name="reviewer_name" required minlength="2" maxlength="80" placeholder="e.g. Nour Hassan">
+          </label>
+          <label class="form-field">
+            Your review
+            <textarea name="comment" rows="4" required minlength="6" maxlength="1000" placeholder="What stayed with you after reading this book?"></textarea>
+          </label>
+          <p class="form-message" id="reviewMessage"></p>
+          <button class="button button-dark" type="submit">Publish review <span>→</span></button>
+        </form>
+      </aside>
+    </section>
+
+    <section class="related-section">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow"><span></span> Keep exploring</div>
+          <h2>More to <em>fall into.</em></h2>
+        </div>
+        <a class="all-link" href="/books.html">All books →</a>
+      </div>
+      <div class="book-grid" id="relatedBooks"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="padding-top:0">
+      <a class="brand" href="/"><span class="brand-mark">p.</span><span>PAPER &amp; CO.<small>A LITTLE BOOKSHOP</small></span></a>
+      <span>© 2026 Paper &amp; Co. · <a href="/track.html">Track Order</a> · <a href="/contact.html">Contact</a> · <a href="/admin/login.html">Admin</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/book.js"></script>
+</body>
+</html>

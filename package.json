@@ -1,0 +1,20 @@
+{
+  "name": "paper-and-co-bookshop",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Full-stack online bookshop built with HTML, CSS, JavaScript, Express 5, and SQLite.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-session": "^1.18.2"
+  }
+}

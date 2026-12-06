@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Orders — Paper &amp; Co. Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header no-print">
+    <a class="brand" href="/">
+      <span class="brand-mark">p.</span>
+      <span>PAPER &amp; CO.<small>ADMIN WORKSPACE</small></span>
+    </a>
+    <nav>
+      <a href="/admin/index.html">Overview</a>
+      <a href="/admin/books.html">Books</a>
+      <a class="admin-nav-active" href="/admin/orders.html">Orders</a>
+      <a href="/admin/community.html">Coupons &amp; Community</a>
+    </nav>
+    <div class="admin-header-right">
+      <a class="button button-outline button-sm" href="/">View Store ↗</a>
+      <button id="logoutButton" class="logout-button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-page-heading no-print">
+      <div>
+        <div class="eyebrow"><span></span> Fulfillment Desk</div>
+        <h1>Customer <em>orders.</em></h1>
+        <p>Inspect order details, update shipping status (cancellations automatically restock books), and print invoices.</p>
+      </div>
+      <button class="button button-outline button-sm" id="refreshOrders">↻ Refresh</button>
+    </div>
+
+    <div id="orderStats" class="admin-stats no-print"></div>
+
+    <div class="admin-toolbar no-print">
+      <div class="category-pills" id="statusFilterPills">
+        <button class="pill selected" data-status-filter="">All</button>
+        <button class="pill" data-status-filter="Pending">Pending</button>
+        <button class="pill" data-status-filter="Confirmed">Confirmed</button>
+        <button class="pill" data-status-filter="Shipped">Shipped</button>
+        <button class="pill" data-status-filter="Delivered">Delivered</button>
+        <button class="pill" data-status-filter="Cancelled">Cancelled</button>
+      </div>
+      <label class="search-box" style="background:var(--surface)">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="orderSearchInput" placeholder="Search order #, customer, city…">
+      </label>
+    </div>
+
+    <div class="admin-table-wrap no-print">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer &amp; City</th>
+            <th>Items</th>
+            <th>Total &amp; Payment</th>
+            <th>Status</th>
+            <th>Placed</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody id="orderRows">
+          <tr><td colspan="7">Loading orders…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Order Detail / Invoice Modal -->
+  <div id="orderModal" class="modal-backdrop">
+    <section class="admin-form-card">
+      <div class="modal-heading no-print">
+        <div>
+          <div class="eyebrow"><span></span> Order Invoice</div>
+          <h2 id="orderModalTitle">Order</h2>
+        </div>
+        <button id="closeOrderModal" class="close-button" aria-label="Close">×</button>
+      </div>
+      <div id="orderModalBody"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/orders.js"></script>
+</body>
+</html>

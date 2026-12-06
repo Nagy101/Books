@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard — Paper &amp; Co.</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">p.</span>
+      <span>PAPER &amp; CO.<small>ADMIN WORKSPACE</small></span>
+    </a>
+    <nav>
+      <a class="admin-nav-active" href="/admin/index.html">Overview</a>
+      <a href="/admin/books.html">Books</a>
+      <a href="/admin/orders.html">Orders</a>
+      <a href="/admin/community.html">Coupons &amp; Community</a>
+    </nav>
+    <div class="admin-header-right">
+      <a class="button button-outline button-sm" href="/">View Store ↗</a>
+      <button id="logoutButton" class="logout-button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-page-heading">
+      <div>
+        <div class="eyebrow"><span></span> Live Store Pulse</div>
+        <h1>Bookshop <em>overview.</em></h1>
+        <p>Revenue, fulfillment progress, inventory health, and reader engagement at a glance.</p>
+      </div>
+      <div style="display:flex;gap:10px">
+        <a class="button button-outline button-sm" href="/admin/orders.html">Manage Orders</a>
+        <a class="button button-dark button-sm" href="/admin/books.html">＋ Manage Books</a>
+      </div>
+    </div>
+
+    <section class="admin-stats" id="kpiGrid">
+      <div class="stat-card"><span>Loading…</span><b>—</b></div>
+    </section>
+
+    <div class="admin-grid-2">
+      <section class="admin-card">
+        <h3>Revenue by Category</h3>
+        <div id="categoryChart"><p class="loading">Loading chart…</p></div>
+      </section>
+
+      <section class="admin-card">
+        <h3>Orders by Status</h3>
+        <div id="statusBreakdown"><p class="loading">Loading…</p></div>
+      </section>
+    </div>
+
+    <div class="admin-grid-2">
+      <section class="admin-card">
+        <h3>
+          Low Stock Alerts
+          <a href="/admin/books.html" style="font:500 12.5px var(--sans);color:var(--green);text-decoration:none">All inventory →</a>
+        </h3>
+        <div id="lowStockList"><p class="loading">Checking shelves…</p></div>
+      </section>
+
+      <section class="admin-card">
+        <h3>Top Selling Titles</h3>
+        <div id="topBooksList"><p class="loading">Loading…</p></div>
+      </section>
+    </div>
+
+    <section class="admin-card">
+      <h3>
+        Recent Orders
+        <a href="/admin/orders.html" style="font:500 12.5px var(--sans);color:var(--green);text-decoration:none">View all orders →</a>
+      </h3>
+      <div class="admin-table-wrap" style="border:0">
+        <table class="admin-table">
+          <thead>
+            <tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr>
+          </thead>
+          <tbody id="recentOrdersRows">
+            <tr><td colspan="6">Loading recent orders…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

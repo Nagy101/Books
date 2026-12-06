@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Paper &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <div class="announcement">
+    Free delivery across Egypt on orders over EGP 750 <span>✳</span> Use code <strong>WELCOME10</strong> for 10% off
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">p.</span>
+      <span>PAPER &amp; CO.<small>A LITTLE BOOKSHOP</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+      <a href="/books.html">Books</a>
+      <a class="nav-offers" href="/books.html?onSale=1">Offers</a>
+      <a href="/track.html">Track Order</a>
+      <a href="/contact.html">Our Story</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-button" href="/account.html#wishlist" aria-label="Wishlist">
+        ♡<span class="badge-dot wishlist-count" data-count="0"></span>
+      </a>
+      <a class="account-pill" href="/account.html">
+        <span>○</span><span class="acc-label">Account</span>
+      </a>
+      <a class="cart-button" href="/checkout.html">
+        Bag <b class="cart-count">0</b>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+    <div class="breadcrumb no-print">
+      <a href="/">Home</a><span>/</span> Checkout
+    </div>
+
+    <div class="section-heading checkout-heading no-print">
+      <div>
+        <div class="eyebrow"><span></span> Secure Checkout</div>
+        <h1>Your <em>bag &amp; delivery.</em></h1>
+      </div>
+      <a class="text-link" href="/books.html">← Continue browsing</a>
+    </div>
+
+    <div id="receiptView" hidden></div>
+
+    <div class="checkout-layout" id="checkoutShell">
+      <section>
+        <div class="shipping-progress" id="checkoutShippingProgress" style="margin-top:0;margin-bottom:18px" hidden></div>
+        <div id="checkoutItems"></div>
+
+        <div id="emptyBag" class="empty-bag" hidden>
+          <span>✳</span>
+          <h2>Your bag is waiting for a story.</h2>
+          <p>Explore our curated shelves and add a book or two before checking out.</p>
+          <a class="button button-dark" href="/books.html">Explore the books →</a>
+        </div>
+
+        <div class="promo-box" id="promoBox" hidden>
+          <label for="promoInput">Have a promo code?</label>
+          <div class="promo-input-row">
+            <input id="promoInput" placeholder="e.g. WELCOME10">
+            <button type="button" class="button button-outline button-sm" id="applyPromoBtn">Apply</button>
+          </div>
+          <div id="appliedPromoArea"></div>
+          <p class="form-message" id="promoMessage" style="margin-top:6px"></p>
+          <div class="promo-hints">
+            Try: <strong>WELCOME10</strong> (10% off) · <strong>PAPER15</strong> (15% off EGP 600+) · <strong>FREESHIP</strong> (Free delivery)
+          </div>
+        </div>
+      </section>
+
+      <aside class="order-card" id="orderCard">
+        <h2>Delivery &amp; payment</h2>
+        <form id="orderForm" class="form-stack">
+          <label class="form-field">
+            Full name
+            <input name="name" required minlength="2" autocomplete="name" placeholder="Salma Mansour">
+          </label>
+          <div class="form-row">
+            <label class="form-field">
+              Email address
+              <input name="email" required type="email" autocomplete="email" placeholder="you@example.com">
+            </label>
+            <label class="form-field">
+              Phone number
+              <input name="phone" required type="tel" autocomplete="tel" placeholder="+20 100 000 0000">
+            </label>
+          </div>
+          <label class="form-field">
+            Governorate
+            <select name="governorate" required>
+              <option value="Cairo">Cairo</option>
+              <option value="Giza">Giza</option>
+              <option value="Alexandria">Alexandria</option>
+              <option value="Dakahlia">Dakahlia (Mansoura)</option>
+              <option value="Sharqia">Sharqia</option>
+              <option value="Qalyubia">Qalyubia</option>
+              <option value="Gharbia">Gharbia (Tanta)</option>
+              <option value="Port Said">Port Said</option>
+              <option value="Suez">Suez</option>
+              <option value="Ismailia">Ismailia</option>
+              <option value="Red Sea">Red Sea (Hurghada)</option>
+              <option value="Luxor">Luxor</option>
+              <option value="Aswan">Aswan</option>
+              <option value="Assiut">Assiut</option>
+              <option value="Other">Other Governorate</option>
+            </select>
+          </label>
+          <label class="form-field">
+            Delivery address
+            <textarea name="address" rows="2" required minlength="8" autocomplete="street-address" placeholder="Street name, building, floor, area"></textarea>
+          </label>
+          <label class="form-field">
+            Order / Gift notes (optional)
+            <input name="notes" maxlength="400" placeholder="Gift wrap request or delivery timing note">
+          </label>
+
+          <div class="form-field">
+            <span>Payment method</span>
+            <input type="hidden" name="paymentMethod" value="Cash on Delivery">
+            <div class="payment-tabs" id="paymentTabs">
+              <button type="button" class="payment-tab active" data-pay="Cash on Delivery">Cash on Delivery</button>
+              <button type="button" class="payment-tab" data-pay="Credit / Debit Card">Card (Demo)</button>
+              <button type="button" class="payment-tab" data-pay="InstaPay / Wallet">InstaPay</button>
+            </div>
+          </div>
+
+          <div class="payment-panel" id="paymentPanel">
+            Pay in cash when our courier delivers your books to your door.
+          </div>
+
+          <div class="order-breakdown">
+            <div class="order-breakdown-row"><span>Subtotal</span><span id="summarySubtotal">EGP 0</span></div>
+            <div class="order-breakdown-row discount" id="summaryDiscountRow" hidden><span>Promo discount</span><span id="summaryDiscount">-EGP 0</span></div>
+            <div class="order-breakdown-row"><span>Delivery across Egypt</span><span id="summaryShipping">EGP 0</span></div>
+            <div class="order-breakdown-row grand-total"><span>Total</span><span id="orderTotal">EGP 0</span></div>
+          </div>
+
+          <button class="button button-dark place-order" type="submit">Place your order <span>→</span></button>
+          <p class="form-message" id="orderMessage"></p>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer no-print">
+    <div class="footer-bottom" style="padding-top:0">
+      <a class="brand" href="/"><span class="brand-mark">p.</span><span>PAPER &amp; CO.<small>A LITTLE BOOKSHOP</small></span></a>
+      <span>© 2026 Paper &amp; Co. · <a href="/track.html">Track Order</a> · <a href="/contact.html">Contact</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/checkout.js"></script>
+</body>
+</html>

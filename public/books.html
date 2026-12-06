@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Collection — Paper &amp; Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body>
+  <div class="announcement">
+    Free delivery across Egypt on orders over EGP 750 <span>✳</span> Use code <strong>WELCOME10</strong> for 10% off
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">p.</span>
+      <span>PAPER &amp; CO.<small>A LITTLE BOOKSHOP</small></span>
+    </a>
+    <nav class="main-nav">
+      <a href="/">Home</a>
+      <a class="active" id="navBooksLink" href="/books.html">Books</a>
+      <a class="nav-offers" id="navOffersLink" href="/books.html?onSale=1">Offers</a>
+      <a href="/track.html">Track Order</a>
+      <a href="/contact.html">Our Story</a>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-button" href="#bookSearch" aria-label="Search books">⌕</a>
+      <a class="icon-button" href="/account.html#wishlist" aria-label="Wishlist">
+        ♡<span class="badge-dot wishlist-count" data-count="0"></span>
+      </a>
+      <a class="account-pill" href="/account.html">
+        <span>○</span><span class="acc-label">Account</span>
+      </a>
+      <a class="cart-button" href="/checkout.html" data-open-bag>
+        Bag <b class="cart-count">0</b>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="catalog-page">
+    <div class="breadcrumb">
+      <a href="/">Home</a><span>/</span> Books
+    </div>
+
+    <div class="catalog-heading">
+      <div class="eyebrow"><span></span> Browse the Library</div>
+      <h1>A shelf full of <em>possibilities.</em></h1>
+      <p>Pick a collection below, search by title or author, or filter by offers and stock.</p>
+    </div>
+
+    <!-- Compact Visual Collections Strip right where readers browse books -->
+    <section id="collections" class="collections-strip" aria-label="Curated collections">
+      <button type="button" class="collection-mini-card cat-one" data-pick="Fiction">
+        <span>01 / Shelf</span>
+        <b>Fiction</b>
+      </button>
+      <button type="button" class="collection-mini-card cat-two" data-pick="Personal Growth">
+        <span>02 / Shelf</span>
+        <b>Personal Growth</b>
+      </button>
+      <button type="button" class="collection-mini-card cat-three" data-pick="Philosophy">
+        <span>03 / Shelf</span>
+        <b>Philosophy</b>
+      </button>
+      <button type="button" class="collection-mini-card cat-six" data-pick="Arabic Literature">
+        <span>04 / Shelf</span>
+        <b>Arabic Literature</b>
+      </button>
+      <button type="button" class="collection-mini-card cat-five" data-pick="History & Biography">
+        <span>05 / Shelf</span>
+        <b>History &amp; Bio</b>
+      </button>
+      <button type="button" class="collection-mini-card cat-four" data-pick="Literary Fiction">
+        <span>06 / Shelf</span>
+        <b>Literary Fiction</b>
+      </button>
+    </section>
+
+    <section class="catalog-tools" id="bookSearch">
+      <div class="catalog-top-row">
+        <div class="category-pills" id="categoryPills">
+          <button class="pill selected" data-category="">All books</button>
+        </div>
+      </div>
+
+      <div class="catalog-bottom-row">
+        <label class="search-box">
+          <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="searchInput" placeholder="Search title, author, or ISBN… (press /)">
+        </label>
+
+        <div class="filter-controls">
+          <label class="filter-check">
+            <input type="checkbox" id="inStockOnly"> In stock only
+          </label>
+          <label class="filter-check">
+            <input type="checkbox" id="onSaleOnly"> Special offers
+          </label>
+          <select id="sortSelect" class="sort-select" aria-label="Sort books">
+            <option value="featured">Sort: Featured</option>
+            <option value="rating">Highest rated</option>
+            <option value="newest">Newest arrivals</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+            <option value="title">Title: A–Z</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="catalog-meta-bar">
+      <div class="catalog-count" id="catalogCount">Loading collection…</div>
+      <button class="clear-filters-btn" id="clearFiltersBtn" hidden>Reset all filters</button>
+    </div>
+
+    <div class="book-grid" id="bookGrid">
+      <p class="loading">Loading the collection…</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom" style="padding-top:0">
+      <a class="brand" href="/"><span class="brand-mark">p.</span><span>PAPER &amp; CO.<small>A LITTLE BOOKSHOP</small></span></a>
+      <span>© 2026 Paper &amp; Co. · <a href="/track.html">Track Order</a> · <a href="/contact.html">Contact</a> · <a href="/admin/login.html">Admin</a></span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/catalog.js"></script>
+</body>
+</html>

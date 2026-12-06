@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Books — Paper &amp; Co. Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="admin-body">
+  <header class="admin-header">
+    <a class="brand" href="/">
+      <span class="brand-mark">p.</span>
+      <span>PAPER &amp; CO.<small>ADMIN WORKSPACE</small></span>
+    </a>
+    <nav>
+      <a href="/admin/index.html">Overview</a>
+      <a class="admin-nav-active" href="/admin/books.html">Books</a>
+      <a href="/admin/orders.html">Orders</a>
+      <a href="/admin/community.html">Coupons &amp; Community</a>
+    </nav>
+    <div class="admin-header-right">
+      <a class="button button-outline button-sm" href="/">View Store ↗</a>
+      <button id="logoutButton" class="logout-button">Sign out</button>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="admin-page-heading">
+      <div>
+        <div class="eyebrow"><span></span> Inventory Control</div>
+        <h1>Manage the <em>bookshelf.</em></h1>
+        <p>Add new editions, adjust pricing or discounts, customize cover aesthetics, and manage live stock.</p>
+      </div>
+      <button class="button button-dark" id="newBookButton">＋ Add a new book</button>
+    </div>
+
+    <div class="admin-stats" id="bookStats"></div>
+
+    <div class="admin-toolbar">
+      <label class="search-box" style="background:var(--surface)">
+        <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="adminBookSearch" placeholder="Search title, author, ISBN…">
+      </label>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <select id="adminCatFilter" class="sort-select">
+          <option value="">All categories</option>
+          <option>Fiction</option>
+          <option>Personal Growth</option>
+          <option>Philosophy</option>
+          <option>Literary Fiction</option>
+          <option>History &amp; Biography</option>
+          <option>Arabic Literature</option>
+        </select>
+        <select id="adminStockFilter" class="sort-select">
+          <option value="">All stock levels</option>
+          <option value="low">Low stock (1–5)</option>
+          <option value="out">Out of stock (0)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Book</th>
+            <th>Category &amp; Badge</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Rating</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookRows">
+          <tr><td colspan="6">Loading books…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Add / Edit Book Modal -->
+  <div id="bookModal" class="modal-backdrop">
+    <section class="admin-form-card">
+      <div class="modal-heading">
+        <div>
+          <div class="eyebrow"><span></span> Edition Editor</div>
+          <h2 id="formTitle">Add a book</h2>
+        </div>
+        <button id="closeBookModal" class="close-button" aria-label="Close">×</button>
+      </div>
+
+      <form id="bookForm" class="form-stack">
+        <input type="hidden" name="id">
+
+        <div class="form-row">
+          <label class="form-field">Book title<input name="title" required maxlength="160"></label>
+          <label class="form-field">Author<input name="author" required maxlength="120"></label>
+        </div>
+
+        <label class="form-field">
+          Description
+          <textarea name="description" rows="3" placeholder="Write a compelling bookshop blurb…"></textarea>
+        </label>
+
+        <div class="form-row">
+          <label class="form-field">Price (EGP)<input name="price" type="number" required min="1"></label>
+          <label class="form-field">Compare-at Original Price (optional)<input name="original_price" type="number" min="2" placeholder="Leave blank if not on sale"></label>
+        </div>
+
+        <div class="form-row">
+          <label class="form-field">
+            Category
+            <select name="category" required>
+              <option>Fiction</option>
+              <option>Personal Growth</option>
+              <option>Philosophy</option>
+              <option>Literary Fiction</option>
+              <option>History &amp; Biography</option>
+              <option>Arabic Literature</option>
+            </select>
+          </label>
+          <label class="form-field">Stock quantity<input name="stock" type="number" min="0" required value="10"></label>
+        </div>
+
+        <div class="form-row">
+          <label class="form-field">
+            Editorial Badge
+            <select name="badge">
+              <option value="">None</option>
+              <option>Bestseller</option>
+              <option>Staff Pick</option>
+              <option>New Arrival</option>
+              <option>Classic</option>
+            </select>
+          </label>
+          <label class="form-field">Cover Image URL (optional)<input name="image" type="url" placeholder="https://… (leave blank for editorial cover)"></label>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field">
+            <span>Editorial Cover Color</span>
+            <input type="hidden" name="cover_color" value="#2c4c43">
+            <input type="hidden" name="accent_color" value="#dec08e">
+            <div class="swatch-row" id="coverSwatches"></div>
+          </div>
+          <label class="form-field" style="align-content:center">
+            <span class="filter-check" style="margin-top:12px">
+              <input type="checkbox" name="featured" value="1"> Feature on Homepage
+            </span>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="form-field">Pages<input name="pages" type="number" min="1" value="280"></label>
+          <label class="form-field">Published Year<input name="published_year" type="number" min="1" max="2100" value="2024"></label>
+        </div>
+
+        <div class="form-row">
+          <label class="form-field">Publisher<input name="publisher" value="Paper & Co. Editions"></label>
+          <label class="form-field">ISBN<input name="isbn" placeholder="978-0-000-00000-0"></label>
+        </div>
+
+        <p class="form-message" id="bookFormMessage"></p>
+        <div class="form-actions">
+          <button type="button" id="cancelBook" class="button button-outline">Cancel</button>
+          <button class="button button-dark" type="submit">Save book <span>→</span></button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

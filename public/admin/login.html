@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Sign In — Paper &amp; Co.</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/pages.css">
+</head>
+<body class="admin-body">
+  <main class="login-card">
+    <a class="brand" href="/">
+      <span class="brand-mark">p.</span>
+      <span>PAPER &amp; CO.<small>ADMIN WORKSPACE</small></span>
+    </a>
+    <div class="eyebrow"><span></span> Store Management</div>
+    <h1>Welcome <em>back.</em></h1>
+    <p>Sign in to view analytics, manage inventory, fulfill orders, and update promo codes.</p>
+
+    <form id="loginForm" class="form-stack" style="margin-top:24px">
+      <label class="form-field">
+        Username
+        <input name="username" required autocomplete="username" placeholder="admin">
+      </label>
+      <label class="form-field">
+        Password
+        <input name="password" type="password" required autocomplete="current-password" placeholder="Your admin password">
+      </label>
+      <p class="form-message" id="loginMessage"></p>
+      <button class="button button-dark" type="submit">Sign in to workspace <span>→</span></button>
+    </form>
+
+    <p style="font-size:12px;color:var(--muted);margin-top:16px">
+      Default local credentials: <strong>admin</strong> / <strong>change-this-password</strong> (or your <code>.env</code> values).
+    </p>
+    <a class="back-link" href="/">← Return to storefront</a>
+  </main>
+
+  <script src="/js/site.js"></script>
+  <script src="/js/admin-login.js"></script>
+</body>
+</html>
